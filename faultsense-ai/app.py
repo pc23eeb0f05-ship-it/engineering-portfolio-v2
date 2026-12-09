@@ -60,14 +60,14 @@ with st.sidebar:
 
 navigation = st.navigation(
     [
-        st.Page(overview.render, title="Overview", icon=":material/dashboard:", default=True),
-        st.Page(dataset_explorer.render, title="Dataset Explorer", icon=":material/folder_open:"),
-        st.Page(signal_analysis.render, title="Signal Analysis", icon=":material/monitor_heart:"),
-        st.Page(feature_engineering.render, title="Feature Engineering", icon=":material/tune:"),
-        st.Page(model_training.render, title="Model Training", icon=":material/model_training:"),
-        st.Page(model_evaluation.render, title="Model Evaluation", icon=":material/analytics:"),
-        st.Page(fault_detection.render, title="Fault Detection", icon=":material/troubleshoot:"),
-        st.Page(methodology.render, title="About & Methodology", icon=":material/menu_book:"),
+        st.Page(overview.render, title="Overview", icon=":material/dashboard:", url_path="overview", default=True),
+        st.Page(dataset_explorer.render, title="Dataset Explorer", icon=":material/folder_open:", url_path="dataset-explorer"),
+        st.Page(signal_analysis.render, title="Signal Analysis", icon=":material/monitor_heart:", url_path="signal-analysis"),
+        st.Page(feature_engineering.render, title="Feature Engineering", icon=":material/tune:", url_path="feature-engineering"),
+        st.Page(model_training.render, title="Model Training", icon=":material/model_training:", url_path="model-training"),
+        st.Page(model_evaluation.render, title="Model Evaluation", icon=":material/analytics:", url_path="model-evaluation"),
+        st.Page(fault_detection.render, title="Fault Detection", icon=":material/troubleshoot:", url_path="fault-detection"),
+        st.Page(methodology.render, title="About & Methodology", icon=":material/menu_book:", url_path="methodology"),
     ],
     position="sidebar",
 )
