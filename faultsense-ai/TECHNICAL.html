@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Technical documentation for FaultSense AI: vibration signal processing, bearing-fault classification, dataset handling, evaluation and local setup.">
+<title>FaultSense AI | Technical Documentation</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#263852;--text:#eef4ff;--muted:#a9b8ce;--cyan:#6dd6e8;--green:#8be0bc;--amber:#f3c879;--blue:#8eafff;--red:#f3a7a7}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:radial-gradient(ellipse at 82% -10%,#183451 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1220px;margin:auto;padding:0 26px}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;color:var(--muted);font-size:13px;gap:18px}.brand{display:flex;gap:10px;align-items:center;color:var(--text);font-weight:750;letter-spacing:.03em}.orb{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 20px #8be0bc88}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{color:var(--muted)}
+.hero{padding:64px 0 38px;max-width:940px}.eyebrow,.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--green);font-weight:750}.hero h1{font-size:clamp(38px,6vw,62px);line-height:1.04;letter-spacing:-.05em;margin:14px 0}.hero p{font-size:17px;color:var(--muted);max-width:850px;margin:0}.pills{display:flex;gap:8px;flex-wrap:wrap;margin:21px 0}.pill{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#101a2b;color:#dce8fa}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:9px;background:var(--green);color:#07141a;font-weight:750;font-size:13px}.btn.secondary{background:#17263b;color:var(--text);border:1px solid var(--line)}
+.notice{border:1px solid #806a3b;background:#241e13;color:#f5dfb2;padding:14px 16px;border-radius:12px;font-size:13px;margin:8px 0 28px}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}.toc{position:sticky;top:22px;background:#0d1727;border:1px solid var(--line);border-radius:14px;padding:17px 15px;margin-bottom:30px}.toc strong{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:0 0 10px}.toc a{display:block;color:var(--muted);font-size:12px;padding:6px 8px;border-radius:7px}.toc a:hover{background:#17263b;color:var(--text);text-decoration:none}.toc .sub{padding-left:18px;font-size:11px}
+main{min-width:0}section{padding:0 0 42px;scroll-margin-top:18px}.section-head{margin-bottom:17px}.section-head h2{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:5px 0 7px}.section-head p{color:var(--muted);margin:0;max-width:850px;font-size:14px}
+.panel{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:19px;margin:12px 0}.panel h3{font-size:16px;margin:0 0 9px}.panel p{color:var(--muted);font-size:13px;margin:8px 0}.panel ul,.panel ol{padding-left:20px;margin:8px 0;color:var(--muted);font-size:13px}.panel li{margin:5px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:#101a2b;border:1px solid var(--line);border-radius:13px;padding:17px}.card h3{font-size:15px;margin:0 0 7px}.card p,.card li{color:var(--muted);font-size:12px}.card ul{padding-left:17px;margin:8px 0}.tag{display:inline-block;font-size:11px;color:var(--cyan);background:#0d2632;border-radius:6px;padding:3px 7px;margin:2px 4px 2px 0}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0;background:#0e1828;border:1px solid var(--line);border-radius:10px;overflow:hidden}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--green);font-weight:700;background:#142238}td{color:var(--muted)}tr:last-child td{border-bottom:0}
+pre{margin:12px 0;padding:16px 18px;overflow:auto;border:1px solid #26364c;border-radius:11px;background:#070c14;color:#d6e7fa;font:12px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}code{font: .92em ui-monospace,SFMono-Regular,Consolas,monospace;background:#0a1321;border:1px solid #263852;border-radius:5px;padding:2px 5px;color:#cce9ff}.inline-note{border-left:3px solid var(--cyan);padding:11px 14px;background:#0e1b2b;color:var(--muted);border-radius:0 9px 9px 0;font-size:13px;margin:13px 0}.warn{border-left-color:var(--amber);background:#211d15}.good{color:var(--green)}.caution{color:var(--amber)}
+.steps{counter-reset:step;list-style:none;padding:0;margin:12px 0}.steps li{counter-increment:step;position:relative;padding:0 0 15px 42px;color:var(--muted);font-size:13px}.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;color:var(--green);font-size:11px;font-weight:800;background:#10293a;border:1px solid #285166;border-radius:7px;padding:3px 5px}
+.footer{border-top:1px solid var(--line);padding:22px 0 38px;color:#8798b1;font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:0}.toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.toc strong{grid-column:1/-1}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{height:auto;padding:14px 0;align-items:flex-start;flex-direction:column}.hero{padding:46px 0 30px}}
+@media(max-width:560px){.wrap{padding:0 16px}.grid,.grid.three{grid-template-columns:1fr}.toc{grid-template-columns:1fr 1fr}.section-head h2{font-size:22px}.hero p{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav"><a class="brand" href="index.html"><span class="orb"></span> ENGINEERING PORTFOLIO</a><div class="navlinks"><a href="index.html">Project overview</a><a href="DEPLOYMENT.md">Local setup guide</a><a href="ARCHITECTURE.md">Architecture</a><a href="VALIDATION.md">Validation</a></div></nav>
+<header class="hero">
+<div class="eyebrow">FaultSense AI · Technical documentation</div>
+<h1>Engineering <span style="color:var(--cyan)">details</span></h1>
+<p>A practical reference for the vibration-data workflow: supported inputs, signal processing, engineered features, model evaluation, data provenance, local installation and known limitations.</p>
+<div class="pills"><span class="pill">Python 3.10+</span><span class="pill">Streamlit</span><span class="pill">NumPy &amp; Pandas</span><span class="pill">SciPy</span><span class="pill">scikit-learn</span><span class="pill">Plotly</span></div>
+<div class="actions"><a class="btn" href="index.html">← Back to project overview</a><a class="btn secondary" href="https://github.com/pc23eeb0f05-ship-it/engineering-portfolio-v2/tree/main/faultsense-ai">Browse source code ↗</a><a class="btn secondary" href="DEPLOYMENT.md">Local setup guide ↗</a></div>
+</header>
+<div class="notice"><b>Research demonstrator, not a certified diagnostic product.</b> The app includes deterministic synthetic examples for checking the workflow. Genuine CWRU measurements are not bundled, and the initial implementation has not been trained or independently validated against genuine CWRU recordings. Synthetic results must not be presented as real-world fault-detection performance.</div>
+<div class="layout">
+<aside class="toc"><strong>On this page</strong>
+<a href="#overview">Overview &amp; scope</a><a href="#implemented">Implemented capabilities</a><a href="#dataset">CWRU dataset reference</a><a href="#requirements">Requirements</a><a href="#install">Installation</a><a href="#troubleshooting">Troubleshooting</a><a href="#import">Import genuine CWRU records</a><a href="#workflow">Demo workflow</a><a href="#signals">Signal processing</a><a href="#evaluation">Evaluation &amp; leakage</a><a href="#artifacts">Artifacts &amp; inference</a><a href="#tests">Tests</a><a href="#deployment">Deployment status</a><a href="#structure">Project structure</a><a href="#citation">Citation</a>
+</aside>
+<main>
+<section id="overview">
+<div class="section-head"><div class="kicker">01 · Overview</div><h2>FaultSense AI</h2><p>FaultSense AI is a Python and Streamlit engineering portfolio project. It imports rotating-machinery vibration measurements, performs signal processing and feature extraction, trains classical machine-learning classifiers, evaluates them with recording-level separation, and classifies a new compatible recording.</p></div>
+<div class="panel"><h3>Initial classification scope</h3><p>The initial scope is bearing-condition classification across four labels:</p><div><span class="tag">Healthy</span><span class="tag">Inner Race Fault</span><span class="tag">Outer Race Fault</span><span class="tag">Ball Fault</span></div><p>This is a research demonstrator, not a certified industrial monitoring or safety system.</p></div>
+</section>
+
+<section id="implemented">
+<div class="section-head"><div class="kicker">02 · Implementation</div><h2>What is implemented</h2><p>The repository contains the following application capabilities and analysis workflow.</p></div>
+<div class="grid">
+<article class="card"><h3>Data ingestion &amp; quality</h3><ul>
+<li>CSV and standard MATLAB v7 <code>.mat</code> ingestion.</li><li>Per-file selection of CSV vibration column, label, sampling frequency and acquisition ID.</li><li>Per-file MATLAB sensor preference and exact signal-variable selection, with a visible warning for sensor fallback.</li><li>RPM metadata extraction where a suitable MATLAB RPM variable is present.</li><li>Local-directory import with per-recording settings and individual file errors.</li><li>Per-file provenance for user-verified CWRU, user-collected experiments, unverified local datasets, synthetic demonstrations and inference uploads.</li><li>Validation of finite numeric samples, sampling frequency, recording IDs and label consistency; missing, non-numeric and non-finite sample counts are retained in the latest-import quality report.</li>
+</ul></article>
+<article class="card"><h3>Preprocessing &amp; features</h3><ul>
+<li>Mean removal, optional per-recording z-score normalization and fixed-length overlapping windows.</li><li>Time-domain features: mean, standard deviation, variance, RMS, peak, peak-to-peak, skewness, Pearson kurtosis, crest factor, shape factor and impulse factor.</li><li>Frequency-domain features: dominant frequency, spectral centroid, spectral bandwidth, spectral energy, frequency RMS and five Nyquist-relative band-energy totals.</li><li>Single-sided Hann-windowed FFT amplitude spectrum, Welch PSD and spectrogram visualisation.</li>
+</ul></article>
+<article class="card"><h3>Models &amp; evaluation</h3><ul>
+<li>Logistic Regression, Random Forest, Support Vector Machine and Gradient Boosting pipelines.</li><li>Class-stratified recording-level holdout and optional <code>StratifiedGroupKFold</code> cross-validation.</li><li>Accuracy, weighted and macro precision/recall/F1, confusion matrix, per-class report, class/group counts and split audit.</li><li>Held-out permutation feature importance.</li>
+</ul></article>
+<article class="card"><h3>Artifacts, inference &amp; reports</h3><ul>
+<li>Versioned Joblib artifacts with feature schema, preprocessing settings, per-recording metadata manifest, sample-rate metadata, dataset provenance, data fingerprint, exact holdout evaluation signature and software versions.</li><li>Inference with the artifact's stored preprocessing settings, window-level prediction distribution, probability output when supported, and sample-rate/feature-range cautions.</li><li>Dataset quality summary with latest-import error details.</li><li>Downloadable feature matrix (CSV), evaluation metrics/report (CSV/JSON), prediction distribution (CSV) and prediction report (JSON).</li><li>Deterministic synthetic demonstration records for UI walkthroughs and tests. They are explicitly not CWRU or factory measurements.</li>
+</ul></article>
+</div>
+</section>
+
+<section id="dataset">
+<div class="section-head"><div class="kicker">03 · Dataset reference</div><h2>CWRU Bearing Data Center</h2><p>The Case Western Reserve University (CWRU) Bearing Data Center is the project's primary reference for bearing vibration data.</p></div>
+<div class="panel"><h3>Primary reference</h3><p><a href="https://engineering.case.edu/bearingdatacenter/download-data-file" target="_blank" rel="noopener">Case Western Reserve University Bearing Data Center — Download a Data File ↗</a></p><p>The official page describes MATLAB-format records and explains the common signal-variable suffixes:</p>
+<table><thead><tr><th>Suffix / variable</th><th>Meaning</th></tr></thead><tbody><tr><td><code>DE</code></td><td>Drive-end accelerometer</td></tr><tr><td><code>FE</code></td><td>Fan-end accelerometer</td></tr><tr><td><code>BA</code></td><td>Base accelerometer</td></tr><tr><td><code>time</code></td><td>Time-series signal</td></tr><tr><td><code>RPM</code></td><td>Motor rotational speed during testing</td></tr></tbody></table>
+<p>The official page specifies 12,000 samples/second and 48,000 samples/second for drive-end experiments; fan-end data is sampled at 12,000 samples/second. Choose the rate that belongs to the exact record being loaded. The application does not infer sample rate or fault class from a numeric record ID.</p></div>
+<div class="inline-note warn"><b>Dataset and validation status.</b> Actual CWRU measurements are not bundled with this repository. Obtain data from the official provider, confirm labels using the provider's tables, and import the records yourself. The initial implementation has not been trained or independently validated against genuine CWRU records.</div>
+<p style="color:var(--muted);font-size:13px">The official download page documents data structure but does not state an explicit dataset licence on that page. Verify terms, attribution and redistribution permission with the provider before sharing raw records or using them commercially.</p>
+</section>
+
+<section id="requirements">
+<div class="section-head"><div class="kicker">04 · Environment</div><h2>Requirements</h2><p>Install the application in its own Python environment rather than mixing project dependencies with system-wide packages.</p></div>
+<div class="grid three">
+<div class="card"><h3>Python</h3><p>Python 3.10 or later. Python 3.11 is recommended.</p></div>
+<div class="card"><h3>Operating system</h3><p>Windows, macOS or Linux.</p></div>
+<div class="card"><h3>Dependencies</h3><p>Install packages listed in <code>requirements.txt</code> from the project folder.</p></div>
+</div>
+<div class="inline-note">Streamlit is the application framework. The package is not vendored into the repository; it is installed in your own virtual environment.</div>
+</section>
+
+<section id="install">
+<div class="section-head"><div class="kicker">05 · Local setup</div><h2>Install and run on Windows PowerShell</h2><p>Open PowerShell in the extracted <code>faultsense-ai</code> folder, then run these commands in order.</p></div>
+<pre>py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m streamlit run app.py</pre>
+<p style="color:var(--muted);font-size:13px">If PowerShell blocks activation for this terminal session, run the following command and activate the environment again:</p>
+<pre>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1</pre>
+<div class="panel"><h3>Expected local address</h3><p>When Streamlit starts successfully, the app normally opens at <a href="http://localhost:8501">http://localhost:8501</a>. This address is local to the computer running the app; it is not a public portfolio URL.</p></div>
+<h3 style="font-size:16px;margin:20px 0 8px">macOS / Linux</h3>
+<pre>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m streamlit run app.py</pre>
+</section>
+
+<section id="troubleshooting">
+<div class="section-head"><div class="kicker">06 · Troubleshooting</div><h2>Common setup issues</h2><p>Try the matching fix below before changing project files or reinstalling Python.</p></div>
+<div class="panel"><table><thead><tr><th>Issue</th><th>What to check / do</th></tr></thead><tbody>
+<tr><td><b><code>streamlit</code> not found</b></td><td>Confirm the virtual environment is active, then run <code>python -m pip show streamlit</code>. Install with <code>python -m pip install -r requirements.txt</code>.</td></tr>
+<tr><td><b>Import or dependency conflict</b></td><td>Use a fresh <code>.venv</code>, upgrade pip, then install from <code>requirements.txt</code>. Avoid mixing system Python and virtual-environment packages.</td></tr>
+<tr><td><b>PowerShell activation blocked</b></td><td>Use the process-scoped execution-policy command shown in the Windows setup section. It does not change the machine-wide policy.</td></tr>
+<tr><td><b>Port 8501 is busy</b></td><td>Run <code>python -m streamlit run app.py --server.port 8502</code> and open <code>http://localhost:8502</code>.</td></tr>
+<tr><td><b>Upload exceeds configured limit</b></td><td><code>.streamlit/config.toml</code> sets a 500 MB limit. Increase <code>server.maxUploadSize</code> only when adequate local memory and storage are available.</td></tr>
+<tr><td><b>MATLAB v7.3/HDF5 error</b></td><td>Export the recording as a standard MATLAB v7 <code>.mat</code> file or convert the selected vibration channel to CSV. The lightweight loader does not currently parse HDF5-backed v7.3 files.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="import">
+<div class="section-head"><div class="kicker">07 · Data preparation</div><h2>Import genuine CWRU recordings</h2><p>Check the source record and its metadata before importing. Do not infer the fault label or sample rate from a filename or numeric record identifier alone.</p></div>
+<ol class="steps">
+<li>Download the required MATLAB records from the <a href="https://engineering.case.edu/bearingdatacenter/download-data-file" target="_blank" rel="noopener">official CWRU page ↗</a>.</li>
+<li>Read the official tables and record the correct fault class, defect type/severity if relevant, sensor location, motor load and sampling rate for each file.</li>
+<li>Open <b>Dataset Explorer</b> and upload one or more <code>.mat</code> files. Each file has its own configuration panel.</li>
+<li>Select the preferred sensor (<code>DE</code>, <code>FE</code> or <code>BA</code>) and inspect the exact MATLAB variable chosen, such as <code>X105_DE_time</code>. If the requested sensor is missing, the app warns before import.</li>
+<li>Enter the correct sample rate for each recording. CWRU drive-end measurements include both 12 kHz and 48 kHz groups; fan-end data uses 12 kHz.</li>
+<li>Assign the fault label using the official metadata. Do not infer the class from a numeric ID alone.</li>
+<li>Keep the generated unique recording ID for each independent acquisition. Reuse an ID only when multiple files/channels are genuinely part of the same original acquisition; the app will group them together and never split them across training and test partitions.</li>
+<li>Confirm the loaded metadata and provenance before feature extraction.</li>
+</ol>
+<p style="color:var(--muted);font-size:13px">For local directory import, use <b>Scan local directory</b> and set the label, sampling rate, recording ID and sensor/column for every file. A recommended layout is shown in <code>data/README.md</code>.</p>
+<h3 style="font-size:16px;margin:20px 0 8px">Dataset provenance labels</h3>
+<div class="panel"><table><thead><tr><th>Provenance value</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>cwru_verified</code></td><td>Selected by the user only after checking the record origin and fault label against the official CWRU source tables. This is a user assertion; the application does not independently authenticate downloaded files.</td></tr>
+<tr><td><code>user_experimental</code></td><td>Measurements identified by the user as their own experimental data.</td></tr>
+<tr><td><code>local_experimental_or_dataset</code></td><td>Other user-supplied/local data whose source has not been verified as CWRU.</td></tr>
+<tr><td><code>synthetic_demo</code></td><td>Generated signals for testing the workflow; not measured data.</td></tr>
+<tr><td><code>user_inference</code></td><td>A new file being classified, not training data.</td></tr>
+</tbody></table><p>Dataset Explorer asks for provenance separately for every imported file. A numeric filename or MATLAB variable name never causes a recording to be labelled as CWRU automatically.</p><p>If one file fails validation, other valid files can still be imported. Review each error and do not treat an incomplete import as a complete dataset.</p></div>
+</section>
+
+<section id="workflow">
+<div class="section-head"><div class="kicker">08 · Demonstration</div><h2>Suggested demonstration workflow</h2><p>Use the synthetic demonstration data to walk through the interface without external downloads. This checks the application workflow, not real-world model accuracy.</p></div>
+<ol class="steps">
+<li><b>Dataset Explorer:</b> choose the synthetic demonstration dataset to exercise the application without external downloads.</li>
+<li><b>Signal Analysis:</b> inspect raw/preprocessed waveforms, FFT, Welch PSD and spectrogram.</li>
+<li><b>Feature Engineering:</b> set window length and overlap, extract the feature table, review the glossary and download the CSV.</li>
+<li><b>Model Training:</b> choose one of the four classifiers and set its parameters, split fraction, seed and grouped cross-validation preference.</li>
+<li><b>Model Evaluation:</b> review class-level metrics, confusion matrix, recording IDs on each side, class counts, cross-validation and held-out permutation importance.</li>
+<li><b>Fault Detection:</b> upload a separate compatible recording and inspect the predicted class and window-level distribution.</li>
+</ol>
+<div class="inline-note warn">Synthetic model scores are only a smoke test of the software workflow. They are not evidence of CWRU or field performance.</div>
+</section>
+
+<section id="signals">
+<div class="section-head"><div class="kicker">09 · Signal processing</div><h2>Signal processing and feature definitions</h2><p>The application validates input recordings before calculating features. The following implementation details define how several signal measurements are produced.</p></div>
+<div class="panel"><h3>Input validation and preprocessing</h3><p>Every selected signal is validated as a finite numeric vector, and the sampling frequency must be positive and finite. Mean removal is a constant detrend. Optional normalisation uses the mean and standard deviation of each complete recording before segmentation; it is not a dataset-wide fitted transform.</p></div>
+<div class="panel"><h3>FFT and power spectral density</h3><p>The FFT is mean-removed and Hann-windowed. Its single-sided amplitude spectrum is corrected by the window coherent gain; interior positive-frequency bins are doubled, while DC and (for even-length signals) the Nyquist bin are not. Welch's PSD uses density scaling (input-amplitude squared per Hz).</p></div>
+<div class="panel"><h3>Spectral energy and band energy</h3><p>The spectral-energy feature is the sum of one-sided Hann-window-normalised power bins. It approximates a window-weighted mean-square amplitude and has input-amplitude-squared units; it is not physical energy in joules. Band energies are sums of bins over five fixed bands expressed as fractions of Nyquist frequency. The feature glossary in the dashboard gives a short engineering interpretation of each calculated feature.</p></div>
+</section>
+
+<section id="evaluation">
+<div class="section-head"><div class="kicker">10 · Model evaluation</div><h2>Evaluation and leakage prevention</h2><p>Randomly splitting windows can produce an overly optimistic test result when windows from the same original recording appear in both training and test sets. FaultSense AI groups windows by source recording.</p></div>
+<div class="panel"><h3>Recording-level safeguards</h3><ul>
+<li>Retains <code>recording_id</code> for every window.</li>
+<li>Rejects a recording ID associated with multiple labels.</li>
+<li>Creates a class-stratified holdout from whole recording groups.</li>
+<li>Requires at least two independent recordings per class so every class can appear in both partitions.</li>
+<li>Reports group IDs, recording counts and window counts for each side.</li>
+<li>Never silently falls back to a window-level random split.</li>
+</ul></div>
+<div class="panel"><h3>Cross-validation and interpretation</h3><p>Optional <code>StratifiedGroupKFold</code> cross-validation uses whole recording IDs. Median imputation and scaling are inside each scikit-learn pipeline, so their fitted values are learned independently inside each CV training fold. Signal detrending/normalisation are performed independently within each original recording before window-level features are calculated.</p><p>A recording-level split is necessary but does not demonstrate generalisation to unseen machines, loads, mounting arrangements, sensors or environments. CWRU is a controlled laboratory dataset; any cross-load or cross-machine claim requires a separately designed experiment.</p></div>
+</section>
+
+<section id="artifacts">
+<div class="section-head"><div class="kicker">11 · Model lifecycle</div><h2>Model artifacts and inference</h2><p>Saved artifacts retain the information needed to apply the same feature and preprocessing configuration during inference.</p></div>
+<div class="panel"><h3>Artifact contents</h3><p>Model artifacts are stored under <code>models/</code> and excluded from Git by default. Each artifact records:</p><ul>
+<li>Model name, hyperparameters, random seed and UTC training timestamp.</li>
+<li>Artifact and feature-schema versions.</li>
+<li>Ordered feature column names.</li>
+<li>Window size, overlap, detrending and normalisation settings.</li>
+<li>Training sampling rates, dataset provenance and source identifiers.</li>
+<li>Group split membership and evaluation metrics.</li>
+<li>A dataset fingerprint including source identity and extracted feature values.</li>
+<li>Python / NumPy / pandas / scikit-learn versions.</li>
+</ul></div>
+<div class="inline-note warn">Prediction applies the stored preprocessing and feature order. A mismatch in sampling rate or training feature reference is surfaced as a caution; the simple percentile check is not a validated out-of-distribution detector. Model probability outputs are estimates and are not guaranteed to be calibrated for new equipment or operating conditions. Only load Joblib artifacts from sources you trust.</div>
+</section>
+
+<section id="tests">
+<div class="section-head"><div class="kicker">12 · Quality checks</div><h2>Tests</h2><p>Run the regression suite from the extracted <code>faultsense-ai</code> folder.</p></div>
+<pre>python -m pytest -q</pre>
+<p style="color:var(--muted);font-size:13px">The same command works in Windows PowerShell, macOS and Linux when the project environment is active. Tests use small deterministic generated signals and do not require downloading CWRU files.</p>
+</section>
+
+<section id="deployment">
+<div class="section-head"><div class="kicker">13 · Hosting</div><h2>Deployment readiness and current status</h2><p>The repository contains a Streamlit entry point, compatible dependency ranges and relative paths. However, the live Python application is not currently hosted publicly.</p></div>
+<div class="panel"><h3>Streamlit Community Cloud configuration</h3><p>When creating a Streamlit Community Cloud app from this repository, select:</p><table><tbody><tr><th>Repository</th><td><code>pc23eeb0f05-ship-it/engineering-portfolio-v2</code></td></tr><tr><th>Branch</th><td><code>main</code></td></tr><tr><th>Main file path</th><td><code>faultsense-ai/app.py</code></td></tr><tr><th>Dependencies file</th><td><code>faultsense-ai/requirements.txt</code> (located alongside the app entry point)</td></tr></tbody></table><p>Deploy from an account you control, then test the complete workflow with the synthetic demonstration dataset first. Raw data and local model artifacts are not included. Upload data during the session or design a deliberate external storage solution for persistent deployment.</p></div>
+<div class="inline-note warn"><b>Current status:</b> this source project has not been deployed to Streamlit Community Cloud. No hosted URL is claimed. GitHub Pages hosts the static portfolio and documentation pages only; it does not run the Python Streamlit application.</div>
+<p style="color:var(--muted);font-size:13px">Do not commit private datasets, credentials or trained artifacts without permission. See <a href="DEPLOYMENT.md">DEPLOYMENT.md</a> for the setup and deployment checklist and <a href="VALIDATION.md">VALIDATION.md</a> for verified checks and remaining local validation steps.</p>
+</section>
+
+<section id="structure">
+<div class="section-head"><div class="kicker">14 · Repository map</div><h2>Project structure</h2><p>Key files and folders in the FaultSense AI project directory.</p></div>
+<pre>faultsense-ai/
+├── app.py
+├── .streamlit/config.toml
+├── pages/                 # Eight Streamlit pages
+├── src/                   # Data, DSP, features, models, evaluation, inference
+├── tests/                 # Deterministic unit and regression tests
+├── models/                # Local model artifacts (gitignored)
+├── data/                  # Dataset usage notes and empty data directories
+├── requirements.txt
+├── README.md
+├── ARCHITECTURE.md
+├── VALIDATION.md
+├── DEPLOYMENT.md
+└── .gitignore</pre>
+</section>
+
+<section id="citation">
+<div class="section-head"><div class="kicker">15 · Attribution</div><h2>Citation</h2></div>
+<div class="panel"><p>When using genuine CWRU recordings, cite the <a href="https://engineering.case.edu/bearingdatacenter" target="_blank" rel="noopener">Case Western Reserve University Bearing Data Center ↗</a> and follow its applicable terms.</p><p>FaultSense AI is an independent portfolio project and is not affiliated with or endorsed by CWRU.</p></div>
+</section>
+<footer class="footer"><span>FaultSense AI · Technical documentation</span><span><a href="index.html">Project overview</a> · <a href="https://github.com/pc23eeb0f05-ship-it/engineering-portfolio-v2/tree/main/faultsense-ai">Source code</a> · <a href="../index.html">All projects</a></span></footer>
+</main>
+</div>
+</div>
+</body>
+</html>
