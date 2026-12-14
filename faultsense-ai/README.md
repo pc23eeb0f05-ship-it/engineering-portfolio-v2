@@ -2,8 +2,6 @@
 
 The styled technical documentation is available [on the portfolio site](https://pc23eeb0f05-ship-it.github.io/engineering-portfolio-v2/faultsense-ai/TECHNICAL.html).
 
-**[Open the styled technical documentation](https://pc23eeb0f05-ship-it.github.io/engineering-portfolio-v2/faultsense-ai/TECHNICAL.html)** for the designed, web-friendly version of this guide.
-
 **Intelligent Fault Detection & Predictive Maintenance Platform**
 
 FaultSense AI is a Python and Streamlit engineering portfolio project. It imports rotating-machinery vibration measurements, performs signal processing and feature extraction, trains classical machine-learning classifiers, evaluates them with recording-level separation, and classifies a new compatible recording.
