@@ -12,7 +12,7 @@
 
 ## Streamlit Community Cloud outline
 
-1. Create a GitHub repository containing the source project (not raw measurements or local Joblib artifacts).
+1. Use the existing GitHub repository containing the source project. Do not add raw measurements or local Joblib artifacts.
 2. Sign in to Streamlit Community Cloud using an account you control.
 3. Create a new app and select this repository: `pc23eeb0f05-ship-it/engineering-portfolio-v2`, branch `main`.
 4. Set the **Main file path** to `faultsense-ai/app.py` (the app is inside the `faultsense-ai` subfolder, not at the repository root).
@@ -26,4 +26,4 @@ The current application stores model artifacts under the local `models/` directo
 
 ## No deployment claim
 
-The source environment used to prepare this project did not have Streamlit installed and could not install packages because network access was unavailable. The dashboard was statically validated but not launched in that environment. Install dependencies locally and launch with `python -m streamlit run app.py` before calling a local or hosted deployment verified.
+The source environment used to prepare this project did not have Streamlit installed and could not install packages because network access was unavailable. The dashboard was statically validated but not launched in that environment. Install dependencies locally and launch with `python -m streamlit run app.py` before describing local execution or a hosted deployment as verified.
