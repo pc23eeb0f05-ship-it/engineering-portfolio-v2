@@ -1,6 +1,6 @@
-# FaultSense AI — Deployment checklist
+# FaultSense AI — Local setup and deployment guide
 
-FaultSense AI is a local Streamlit application. This repository has not been deployed and no public URL is associated with it.
+**Important:** This page contains instructions; it is not the interactive FaultSense AI application. The application currently runs locally on your computer. GitHub Pages hosts only the static project case study. The Streamlit application has not been deployed to a public hosting service, so there is no public app URL yet.
 
 ## Before deploying
 
