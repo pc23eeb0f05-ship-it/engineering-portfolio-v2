@@ -24,7 +24,7 @@ pre{margin:12px 0;padding:16px 18px;overflow:auto;border:1px solid #26364c;borde
 </head>
 <body>
 <div class="wrap">
-<nav class="nav"><a class="brand" href="index.html"><span class="orb"></span> ENGINEERING PORTFOLIO</a><div class="navlinks"><a href="index.html">Project overview</a><a href="DEPLOYMENT.md">Local setup guide</a><a href="ARCHITECTURE.md">Architecture</a><a href="VALIDATION.md">Validation</a></div></nav>
+<nav class="nav"><a class="brand" href="index.html"><span class="orb"></span> ENGINEERING PORTFOLIO</a><div class="navlinks"><a href="index.html">Project overview</a><a href="#install">Local setup guide</a><a href="https://github.com/pc23eeb0f05-ship-it/engineering-portfolio-v2/blob/main/faultsense-ai/ARCHITECTURE.md">Architecture</a><a href="https://github.com/pc23eeb0f05-ship-it/engineering-portfolio-v2/blob/main/faultsense-ai/VALIDATION.md">Validation</a></div></nav>
 <header class="hero">
 <div class="eyebrow">FaultSense AI · Technical documentation</div>
 <h1>Engineering <span style="color:var(--cyan)">details</span></h1>
@@ -192,7 +192,7 @@ python -m streamlit run app.py</pre>
 <div class="section-head"><div class="kicker">13 · Hosting</div><h2>Deployment readiness and current status</h2><p>The repository contains a Streamlit entry point, compatible dependency ranges and relative paths. However, the live Python application is not currently hosted publicly.</p></div>
 <div class="panel"><h3>Streamlit Community Cloud configuration</h3><p>When creating a Streamlit Community Cloud app from this repository, select:</p><table><tbody><tr><th>Repository</th><td><code>pc23eeb0f05-ship-it/engineering-portfolio-v2</code></td></tr><tr><th>Branch</th><td><code>main</code></td></tr><tr><th>Main file path</th><td><code>faultsense-ai/app.py</code></td></tr><tr><th>Dependencies file</th><td><code>faultsense-ai/requirements.txt</code> (located alongside the app entry point)</td></tr></tbody></table><p>Deploy from an account you control, then test the complete workflow with the synthetic demonstration dataset first. Raw data and local model artifacts are not included. Upload data during the session or design a deliberate external storage solution for persistent deployment.</p></div>
 <div class="inline-note warn"><b>Current status:</b> this source project has not been deployed to Streamlit Community Cloud. No hosted URL is claimed. GitHub Pages hosts the static portfolio and documentation pages only; it does not run the Python Streamlit application.</div>
-<p style="color:var(--muted);font-size:13px">Do not commit private datasets, credentials or trained artifacts without permission. See <a href="DEPLOYMENT.md">DEPLOYMENT.md</a> for the setup and deployment checklist and <a href="VALIDATION.md">VALIDATION.md</a> for verified checks and remaining local validation steps.</p>
+<p style="color:var(--muted);font-size:13px">Do not commit private datasets, credentials or trained artifacts without permission. See the <a href="#install">installation section</a> and <a href="#deployment">deployment section</a> on this page. The detailed validation log is available in the <a href="https://github.com/pc23eeb0f05-ship-it/engineering-portfolio-v2/blob/main/faultsense-ai/VALIDATION.md">repository validation notes ↗</a>.</p>
 </section>
 
 <section id="structure">
