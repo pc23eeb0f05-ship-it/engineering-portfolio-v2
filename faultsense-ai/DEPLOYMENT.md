@@ -14,10 +14,12 @@
 
 1. Create a GitHub repository containing the source project (not raw measurements or local Joblib artifacts).
 2. Sign in to Streamlit Community Cloud using an account you control.
-3. Create a new app, select the repository and branch, and set `app.py` as the main file.
-4. Deploy using `requirements.txt` for dependency installation.
+3. Create a new app and select this repository: `pc23eeb0f05-ship-it/engineering-portfolio-v2`, branch `main`.
+4. Set the **Main file path** to `faultsense-ai/app.py` (the app is inside the `faultsense-ai` subfolder, not at the repository root).
+5. Install dependencies from `faultsense-ai/requirements.txt` if the hosting interface asks you to specify a dependency file; otherwise confirm that the platform detects the requirements file in the app folder.
+6. Deploy the app, then open the public URL provided by the hosting platform and test the complete workflow with the synthetic demonstration dataset first.
 5. Open the app URL provided by the hosting provider and test the complete workflow with the synthetic demonstration dataset first.
-6. If real measurements are uploaded, verify the provider's data retention and privacy terms. Community-hosted app files should not be treated as durable storage for datasets or models.
+7. If real measurements are uploaded, verify the provider's data retention and privacy terms. Community-hosted app files should not be treated as durable storage for datasets or models.
 
 ## Persistence considerations
 
