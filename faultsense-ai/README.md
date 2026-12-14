@@ -1,5 +1,7 @@
 # FaultSense AI
 
+**[Open the styled technical documentation](https://pc23eeb0f05-ship-it.github.io/engineering-portfolio-v2/faultsense-ai/TECHNICAL.html)** for the designed, web-friendly version of this guide.
+
 **Intelligent Fault Detection & Predictive Maintenance Platform**
 
 FaultSense AI is a Python and Streamlit engineering portfolio project. It imports rotating-machinery vibration measurements, performs signal processing and feature extraction, trains classical machine-learning classifiers, evaluates them with recording-level separation, and classifies a new compatible recording.
@@ -186,7 +188,7 @@ Tests use small deterministic generated signals and do not require downloading C
 
 ## Deployment readiness
 
-The repository contains a Streamlit entry point, pinned-compatible dependency ranges and relative paths. For Streamlit Community Cloud, push the repository to your own GitHub repository, create a new Streamlit app, select `app.py` as the main file and deploy. Raw data and local model artifacts are not included; upload the data during the session or provide a deliberate external storage solution for a persistent deployment. Do not commit private datasets, credentials or trained artifacts without permission.
+The repository contains a Streamlit entry point, pinned-compatible dependency ranges and relative paths. For Streamlit Community Cloud, connect the repository, select the `main` branch, and set `faultsense-ai/app.py` as the main file path. The dependency file is `faultsense-ai/requirements.txt` alongside the app entry point. Raw data and local model artifacts are not included; upload the data during the session or provide a deliberate external storage solution for a persistent deployment. Do not commit private datasets, credentials or trained artifacts without permission.
 
 This source project has **not** been deployed. No hosted URL is claimed. See `DEPLOYMENT.md` for a deployment checklist and `VALIDATION.md` for the verified checks and remaining local validation steps.
 
