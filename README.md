@@ -12,6 +12,7 @@ The projects are organised so that a reviewer can inspect the source, understand
 A machine-learning workflow for analysing vibration recordings, extracting time/frequency-domain features, training classifiers and evaluating them with recording-group-aware splits to reduce data leakage. Includes data import, signal analysis, feature engineering, model training/evaluation and inference pages.
 
 - [Open the visual project case study](faultsense-ai/index.html)
+- [Open styled technical documentation](https://pc23eeb0f05-ship-it.github.io/engineering-portfolio-v2/faultsense-ai/TECHNICAL.html)
 - Source: [`faultsense-ai/`](faultsense-ai/)
 - Validation: `python -m pytest -q` — **50 tests passed** in the preparation environment.
 - Scope note: the automated regression tests passed; a live Streamlit launch and hosted deployment were not verified as part of this bundle. Real CWRU measurements must be imported and labelled by the user before making dataset-performance claims.
