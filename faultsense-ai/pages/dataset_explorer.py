@@ -31,6 +31,7 @@ PROVENANCE_OPTIONS = {
     "CWRU Bearing Data Center (source verified by user)": "cwru_verified",
     "User-collected experimental measurements": "user_experimental",
     "Other user-supplied dataset (source not verified)": "local_experimental_or_dataset",
+    "Synthetic demonstration data (generated; not measured)": "synthetic_demo",
 }
 
 
