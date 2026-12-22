@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Engineering portfolio covering applied machine learning, signal processing, analytics and embedded systems.">
+  <meta name="description" content="Engineering portfolio covering applied machine learning, analytics, full-stack prototypes, data integration and embedded systems.">
   <title>Engineering Portfolio</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--text:#edf2ff;--muted:#a6b2ca;--line:#2a3854;--accent:#8ab4ff;--mint:#75d6c2}
@@ -22,20 +22,21 @@
     <header class="hero">
       <div class="eyebrow">Selected work</div>
       <h1>Building practical tools at the intersection of engineering and software.</h1>
-      <p>Projects spanning vibration-signal analysis, applied machine learning, interactive analytics and embedded hardware. Each project includes notes about its implementation and current scope.</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Signal Processing</span><span class="tag">JavaScript</span><span class="tag">Arduino</span><span class="tag">Data Analytics</span></div>
+      <p>Projects spanning applied machine learning, data integration, interactive analytics, software prototypes and embedded hardware. Each project includes notes about its implementation and current scope.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Signal Processing</span><span class="tag">JavaScript</span><span class="tag">Arduino</span><span class="tag">Data Analytics</span><span class="tag">FastAPI</span><span class="tag">Data Engineering</span></div>
     </header>
     <section>
       <div class="section-head"><h2>Projects</h2><p>Source code, demos and implementation notes</p></div>
       <div class="grid">
         <article class="card"><div class="num">01 / Applied ML</div><h3>FaultSense AI</h3><p>A vibration-based fault-detection workflow with signal preprocessing, feature extraction, grouped model evaluation and a Streamlit interface.</p><div class="stack">Python · NumPy · SciPy · scikit-learn · Streamlit</div><div class="links"><a href="faultsense-ai/index.html">Explore project ↗</a><a href="faultsense-ai/README.md">Technical README ↗</a><a href="faultsense-ai/">Browse source ↗</a></div></article>
-        <article class="card"><div class="num">02 / Analytics</div><h3>MarketPulse</h3><p>An interactive e-commerce dashboard for commercial KPIs, channel performance, customer segmentation and reporting.</p><div class="stack">HTML · CSS · JavaScript · Chart.js</div><div class="links"><a href="marketpulse/index.html">Open dashboard ↗</a><a href="marketpulse/README.md">Implementation notes ↗</a></div></article>
-        <article class="card"><div class="num">03 / Product prototype</div><h3>FurniFind</h3><p>A furniture discovery interface with budget filters, catalogue search, preference-based ranking, comparison and wishlist flows.</p><div class="stack">HTML · CSS · JavaScript · localStorage</div><div class="links"><a href="furnifind/index.html">Open prototype ↗</a><a href="furnifind/README.md">Implementation notes ↗</a></div></article>
-        <article class="card"><div class="num">04 / Embedded hardware</div><h3>GPS-Based Location Tracker</h3><p>An MPMC course project using a microcontroller, GPS receiver and GSM module to obtain and remotely transmit location coordinates.</p><div class="stack">Arduino Uno · NEO-6M · SIM800L · UART</div><div class="links"><a href="gps-tracker/index.html">Open visual case study ↗</a></div></article>
+        <article class="card"><div class="num">02 / Data platform · In progress</div><h3>DataBridge</h3><p>A full-stack data integration platform in development, with a React/TypeScript frontend, FastAPI service and initial SQLite/SQLAlchemy data models. Ingestion, profiling, validation and reconciliation remain planned milestones.</p><div class="stack">React · TypeScript · Python · FastAPI · SQLAlchemy</div><div class="links"><a href="databridge/README.md">Project status &amp; roadmap ↗</a></div></article>
+        <article class="card"><div class="num">03 / Analytics</div><h3>MarketPulse</h3><p>An interactive e-commerce dashboard for commercial KPIs, channel performance, customer segmentation and reporting.</p><div class="stack">HTML · CSS · JavaScript · Chart.js</div><div class="links"><a href="marketpulse/index.html">Open dashboard ↗</a><a href="marketpulse/README.md">Implementation notes ↗</a></div></article>
+        <article class="card"><div class="num">04 / Product prototype</div><h3>FurniFind</h3><p>A furniture discovery interface with budget filters, catalogue search, preference-based ranking, comparison and wishlist flows.</p><div class="stack">HTML · CSS · JavaScript · localStorage</div><div class="links"><a href="furnifind/index.html">Open prototype ↗</a><a href="furnifind/README.md">Implementation notes ↗</a></div></article>
+        <article class="card"><div class="num">05 / Embedded hardware</div><h3>GPS-Based Location Tracker</h3><p>An MPMC course project using a microcontroller, GPS receiver and GSM module to obtain and remotely transmit location coordinates.</p><div class="stack">Arduino Uno · NEO-6M · SIM800L · UART</div><div class="links"><a href="gps-tracker/index.html">Open visual case study ↗</a></div></article>
       </div>
     </section>
-    <div class="note"><strong style="color:#e4ecfb">Scope and data transparency.</strong> MarketPulse uses a simulated dataset. FurniFind is a front-end prototype with a sample catalogue, not a live marketplace scraper. The GPS tracker page includes a visual engineering case study; original firmware and circuit files were not supplied. FaultSense AI's automated test suite passed 50 tests in the preparation environment; live hosting has not been verified.</div>
-    <footer class="footer"><span>Engineering Portfolio</span><span>Source and limitations are documented in each project folder.</span></footer>
+    <div class="note"><strong style="color:#e4ecfb">Scope and data transparency.</strong> MarketPulse uses a simulated dataset. FurniFind is a front-end prototype with a sample catalogue, not a live marketplace scraper. DataBridge is in development; the public entry currently documents the local foundation and roadmap, not a complete hosted application. The GPS tracker page includes a visual engineering case study; original firmware and circuit files were not supplied. FaultSense AI's automated test suite passed 50 tests in the preparation environment; live hosting has not been verified.</div>
+    <footer class="footer"><span>Engineering Portfolio</span><span><a href="OPEN_SOURCE_REFERENCES.md">Open-source architectural references</a> · Source and limitations are documented in each project folder.</span></footer>
   </main>
 </body>
 </html>
