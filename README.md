@@ -1,6 +1,6 @@
 # Engineering Portfolio
 
-A portfolio of software, applied machine-learning, analytics, embedded-systems and data-platform work. Each entry distinguishes implemented features from prototypes, simulated data and work still in progress.
+A portfolio of software, applied machine-learning, analytics and embedded-systems work. Each entry distinguishes implemented features from prototypes, simulated data and work still in progress.
 
 ## Featured projects
 
@@ -35,14 +35,6 @@ A front-end prototype for exploring a sample furniture catalogue with search, fi
 - [Source code](furnifind/)
 - Scope note: this portfolio copy contains a sample in-page catalogue and simulated data-service function; it does not include the separate Flask/SQL scraping backend.
 
-### 4. DataBridge — Enterprise Data Integration Platform
-**React · TypeScript · Python · FastAPI · SQLAlchemy · SQLite**
-
-An in-progress full-stack project designed to import datasets, profile schemas, apply transformations, validate records and reconcile source and destination data.
-
-- [Read the project overview, current status and roadmap](databridge/README.md)
-- Scope note: the public repository currently contains the project overview only. The local application foundation includes a React/TypeScript frontend scaffold, FastAPI health endpoints, SQLite database setup and initial Dataset, ImportJob and DataProfile models. Core ingestion, profiling, validation and reconciliation workflows are planned and are not yet complete.
-
 ## Additional project
 
 ### GPS-Based Location Tracker — MPMC Course Project
@@ -63,7 +55,6 @@ The portfolio includes a separate [list of open-source projects reviewed as lear
 - FaultSense AI: see [`faultsense-ai/README.md`](faultsense-ai/README.md). Install dependencies from `requirements.txt`, then run `python -m streamlit run app.py`.
 - MarketPulse: open `marketpulse/index.html` in a modern browser. Internet access is needed for its CDN-loaded libraries.
 - FurniFind: open `furnifind/index.html` in a modern browser. Internet access is needed for its CDN-loaded libraries.
-- DataBridge: see [`databridge/README.md`](databridge/README.md) for current implementation status. The complete app source is not yet published in this repository.
 - GPS tracker: open `gps-tracker/index.html` for the illustrated case study; see its README for concise project notes.
 
 ## Portfolio principles
