@@ -7,6 +7,8 @@ These repositories are independently maintained open-source projects. They are l
 - [Langflow](https://github.com/langflow-ai/langflow) — MIT-licensed visual platform for building AI agents and workflows. A meaningful personal extension could be a documented set of custom components, a tested workflow pack and an evaluation harness.
 - [FastAPI Full Stack Template](https://github.com/fastapi/full-stack-fastapi-template) — MIT-licensed React + TypeScript + FastAPI + PostgreSQL template with authentication, tests and CI/CD. A meaningful personal extension could be a distinct business workflow module, role-specific permissions, audit history and integration tests.
 
+- [Minedoc / DocuMind AI](https://github.com/TarunKappala21/Minedoc) — document Q&A platform using FastAPI, React, Gemini and Pinecone; a local reproduction with permission is stored in this portfolio under `Minedoc/`.
+
 ## Data engineering and analytics
 
 - [Dagster](https://github.com/dagster-io/dagster) — data asset orchestration and observability.

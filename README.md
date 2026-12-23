@@ -46,6 +46,15 @@ A hardware project that reads location data from a GPS module and transmits coor
 - [Read project notes](gps-tracker/README.md)
 - Scope note: the case study is included, but verified firmware and circuit source files were not available for this bundle.
 
+### Minedoc — AI Document Q&A (upstream project reproduction)
+**FastAPI · React · TypeScript · Gemini · Pinecone · Supabase**
+
+A locally configured reproduction of an upstream document question-answering platform using retrieval-augmented generation. The local setup and PDF question-answering flow were run successfully. The source implementation belongs to its original author and is included with permission; it is not presented as independently authored work.
+
+- [Project source and documentation](Minedoc/)
+- [Upstream repository](https://github.com/TarunKappala21/Minedoc)
+- [Attribution and local changes](Minedoc/UPSTREAM_ATTRIBUTION.md)
+
 ## Open-source architectural references
 
 The portfolio includes a separate [list of open-source projects reviewed as learning references](OPEN_SOURCE_REFERENCES.md). Those projects belong to their respective authors and are not presented as personal work.
